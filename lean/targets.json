@@ -24,6 +24,30 @@
           "value": "这条猜想询问树上的最短路径距离之和能否计数元素有界、行列式给定的整数矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first allowed n = 3, the comb parameter is one and the graph has two vertices. The interval endpoints are included and the required determinant is six.",
+        "correspondence": {
+          "conclusion": "For each allowed n, the conjectured equality compares the Wiener index of the comb with parameter n - 2 to the defined matrix count.",
+          "correspondence": "The frozen manuscript gives both definitions and the full equality. The Lean target expands the sequence value into the graph invariant and represents matrices as an ordered Cartesian product with a signed integer determinant filter.",
+          "definitions": "The OEIS entry name and offset identify the sequence as the Wiener index of a positive-size comb. The target constructs the spine and leaves, sums graph distances over distinct unordered pairs, and counts row-major tuples by the determinant condition.",
+          "hypotheses": "The only outer range condition is n greater than two. Internally each matrix entry belongs to the integer interval from one through n and the determinant is exactly twice n.",
+          "reviewer": "site-review-f5SiT5hENU2npo8g3tweQXIrGXHSvBZOBl-Hbb_orbA",
+          "scope": "The target covers the single literal matrix-count conjecture in the third Comments paragraph. It carries its quantifier and its index shift over the entire source range.",
+          "source_statement": "OEIS A192023, Comments, third paragraph, 31 March 2012. Kimberling’s conjecture identifies A192023(n-2) with the count of two-by-two matrices with entries from one through n and determinant 2n."
+        },
+        "dependencies": "The correspondence uses the source entry name, offset, example, and conjecture. The target uses Mathlib graph distances, symmetric pairs, integer intervals and finite counts. The independently cited disproof uses the fixed TrureTuring result.",
+        "domains": "The quantified Lean natural numbers above two are exactly the source integers above two. The graph indices and counts are natural numbers, and the matrix coordinates and determinant are integers.",
+        "evidence": {
+          "audit_sha256": "35c3791a94da5d7da1eb6bf32e4188c397721c911663b3db3a44dff27151a51d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d194661fabe784fe25be22def49c9570001194a572d0e3ec93a1c2520ccdacaa"
+        },
+        "nonvacuity": "The guard holds at n = 3 and at every greater natural number. The graph and matrix count are defined throughout that domain, with the fixed disproof addressing its first input.",
+        "preparer": "site-publication-9539a4a15847a0106ae17305e253679fb8c399fd",
+        "reviewer": "site-review-f5SiT5hENU2npo8g3tweQXIrGXHSvBZOBl-Hbb_orbA",
+        "source_sha256": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686",
+        "target_digest": "3fb79145e8131aaa844ad20d38196cc653f2cfc4193d2b3e5a71d4227a103511"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "9539a4a15847a0106ae17305e253679fb8c399fd",
         "sha256": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3fb79145e8131aaa844ad20d38196cc653f2cfc4193d2b3e5a71d4227a103511"
     }
   }
