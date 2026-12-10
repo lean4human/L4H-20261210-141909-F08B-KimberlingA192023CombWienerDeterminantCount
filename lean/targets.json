@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141909-F08B-KimberlingA192023CombWienerDeterminantCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge 1$, let $C_m$ be the comb on $2m$ vertices formed by attaching one new leaf to each vertex of a path on $m$ vertices. Let $W(C_m)$ be the sum of graph distances over all unordered pairs of distinct vertices in $C_m$. The sequence value $\\mathrm{A192023}(m)$ is $W(C_m)$.\n\nIs it true that for every integer $n>2$, $W(C_{n-2})$ is the number of $2\\times 2$ integer matrices with entries in $\\{1,\\ldots,n\\}$ and determinant exactly $2n$?",
+          "title": "Kimberling’s comb Wiener index and determinant-count conjecture (OEIS A192023)",
+          "value": "The conjecture asks whether a sum of shortest-path distances in a tree counts bounded integer matrices with a prescribed determinant."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 1$，在一条有 $m$ 个顶点的路径的每个顶点上各接一个新叶顶点，所得的 $2m$ 顶点梳状图记为 $C_m$。记 $W(C_m)$ 为 $C_m$ 中所有不同顶点的无序对之间的图距离之和。数列项 $\\mathrm{A192023}(m)$ 等于 $W(C_m)$。\n\n是否对每个整数 $n>2$，$W(C_{n-2})$ 都等于所有元素属于 $\\{1,\\ldots,n\\}$ 且行列式恰为 $2n$ 的 $2\\times 2$ 整数矩阵的个数？",
+          "title": "Kimberling 关于梳状图维纳指数与行列式计数的猜想（OEIS A192023）",
+          "value": "这条猜想询问树上的最短路径距离之和能否计数元素有界、行列式给定的整数矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A192023, Comments, third paragraph, “Conjecture: for n>2, A192023(n-2) is the number of 2 X 2 matrices with all terms in {1,2,...,n} and determinant 2n.”",
+        "path": "README.md",
+        "prior_credit": "Emeric Deutsch authored the OEIS sequence entry in 2011. Clark Kimberling contributed the determinant-count conjecture on 31 March 2012.",
+        "revision": "9539a4a15847a0106ae17305e253679fb8c399fd",
+        "sha256": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686"
+      },
+      "state": "preparing",
+      "target_digest": "3fb79145e8131aaa844ad20d38196cc653f2cfc4193d2b3e5a71d4227a103511"
+    }
+  }
 }
