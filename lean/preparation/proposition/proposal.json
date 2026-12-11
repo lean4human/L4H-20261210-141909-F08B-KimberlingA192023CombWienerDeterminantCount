@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m\\ge 1$, let $C_m$ be the comb on $2m$ vertices formed by attaching one new leaf to each vertex of a path on $m$ vertices.",
+      "id": "comb",
+      "lean_fragment": "private def a192023Comb (m : ℕ) : SimpleGraph (Fin m ⊕ Fin m) :=\n  SimpleGraph.fromRel fun u =>\n    Sum.elim\n      (fun i => Sum.elim (fun j => i.val + 1 = j.val) (fun j => i = j))\n      (fun _ => fun _ => False) u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W(C_m)$ be the sum of graph distances over all unordered pairs of distinct vertices in $C_m$.",
+      "id": "wiener-index",
+      "lean_fragment": "private noncomputable def a192023WienerIndex {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  ∑ p ∈ (Finset.univ : Finset (Sym2 V)).filter (fun p => ¬ p.IsDiag),\n    Sym2.lift ⟨G.dist, fun u v => G.dist_comm (u := u) (v := v)⟩ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence value $\\mathrm{A192023}(m)$ is $W(C_m)$.",
+      "id": "sequence-index",
+      "lean_fragment": "a192023WienerIndex (a192023Comb (n - 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of $2\\times 2$ integer matrices with entries in $\\{1,\\ldots,n\\}$ and determinant exactly $2n$",
+      "id": "bounded-matrix-count",
+      "lean_fragment": "private def a192023MatrixCount (n : ℕ) : ℕ :=\n  let entries := Finset.Icc (1 : ℤ) (n : ℤ)\n  ((entries ×ˢ (entries ×ˢ (entries ×ˢ entries))).filter\n    (fun q => q.1 * q.2.2.2 - q.2.1 * q.2.2.1 = 2 * (n : ℤ))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four matrix positions are distinguished. For entries $a,b,c,d$ listed row by row, the determinant is $ad-bc$.",
+      "id": "determinant-convention",
+      "lean_fragment": "(fun q => q.1 * q.2.2.2 - q.2.1 * q.2.2.1 = 2 * (n : ℤ))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n>2$, $W(C_{n-2})$ is the number of $2\\times 2$ integer matrices with entries in $\\{1,\\ldots,n\\}$ and determinant exactly $2n$?",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n → a192023WienerIndex (a192023Comb (n - 2)) = a192023MatrixCount n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9539a4a15847a0106ae17305e253679fb8c399fd",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the comb, its graph distances, and the bounded matrix count, then states the original universal equality. A separately cited TrureTuring certificate refutes it at n = 3.",
+      "credit": "Emeric Deutsch authored the OEIS A192023 sequence entry on 24 June 2011. Clark Kimberling proposed the matrix-count conjecture on 31 March 2012. The formal refutation is credited to the fixed TrureTuring result.",
+      "motivation": "The question asks whether a distance sum on a finite tree counts bounded integer matrices with a prescribed determinant. It links a graph invariant to an arithmetic counting problem.",
+      "statement": "For each integer $m\\ge 1$, let $C_m$ be the comb on $2m$ vertices formed by attaching one new leaf to each vertex of a path on $m$ vertices. Let $W(C_m)$ be the sum of graph distances over all unordered pairs of distinct vertices in $C_m$. The sequence value $\\mathrm{A192023}(m)$ is $W(C_m)$.\n\nIs it true that for every integer $n>2$, $W(C_{n-2})$ is the number of $2\\times 2$ integer matrices with entries in $\\{1,\\ldots,n\\}$ and determinant exactly $2n$?",
+      "title": "Kimberling’s comb Wiener index and determinant-count conjecture (OEIS A192023)"
+    },
+    "zh": {
+      "contribution": "形式化固定了梳状图、无序顶点对的距离和以及有界矩阵的计数，完整保留原评论的全称等式。另行引用的 TrureTuring 声明以首个允许参数三给出否证。",
+      "credit": "Emeric Deutsch 于 2011 年 6 月 24 日撰写 OEIS A192023 条目。Clark Kimberling 于 2012 年 3 月 31 日提出矩阵计数猜想。形式化否证归于所引固定版本的 TrureTuring 声明。",
+      "motivation": "该猜想询问有限梳状图的最短路径距离之和能否计数元素有界且行列式给定的整数矩阵，将图不变量与算术计数联系起来。",
+      "statement": "对每个整数 $m\\ge 1$，在一条有 $m$ 个顶点的路径的每个顶点上各接一个新叶顶点，所得的 $2m$ 顶点梳状图记为 $C_m$。记 $W(C_m)$ 为 $C_m$ 中所有不同顶点的无序对之间的图距离之和。数列项 $\\mathrm{A192023}(m)$ 等于 $W(C_m)$。\n\n是否对每个整数 $n>2$，$W(C_{n-2})$ 都等于所有元素属于 $\\{1,\\ldots,n\\}$ 且行列式恰为 $2n$ 的 $2\\times 2$ 整数矩阵的个数？",
+      "title": "Kimberling 关于梳状图维纳指数与行列式计数的猜想（OEIS A192023）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141909-F08B-KimberlingA192023CombWienerDeterminantCount",
+  "review_scope": {
+    "boundary_cases": "At the first allowed n = 3, the comb parameter is one and the graph has two vertices. The interval endpoints are included and the required determinant is six.",
+    "correspondence": {
+      "conclusion": "For each allowed n, the conjectured equality compares the Wiener index of the comb with parameter n - 2 to the defined matrix count.",
+      "correspondence": "The frozen manuscript gives both definitions and the full equality. The Lean target expands the sequence value into the graph invariant and represents matrices as an ordered Cartesian product with a signed integer determinant filter.",
+      "definitions": "The OEIS entry name and offset identify the sequence as the Wiener index of a positive-size comb. The target constructs the spine and leaves, sums graph distances over distinct unordered pairs, and counts row-major tuples by the determinant condition.",
+      "hypotheses": "The only outer range condition is n greater than two. Internally each matrix entry belongs to the integer interval from one through n and the determinant is exactly twice n.",
+      "reviewer": "site-review-f5SiT5hENU2npo8g3tweQXIrGXHSvBZOBl-Hbb_orbA",
+      "scope": "The target covers the single literal matrix-count conjecture in the third Comments paragraph. It carries its quantifier and its index shift over the entire source range.",
+      "source_statement": "OEIS A192023, Comments, third paragraph, 31 March 2012. Kimberling’s conjecture identifies A192023(n-2) with the count of two-by-two matrices with entries from one through n and determinant 2n."
+    },
+    "dependencies": "The correspondence uses the source entry name, offset, example, and conjecture. The target uses Mathlib graph distances, symmetric pairs, integer intervals and finite counts. The independently cited disproof uses the fixed TrureTuring result.",
+    "domains": "The quantified Lean natural numbers above two are exactly the source integers above two. The graph indices and counts are natural numbers, and the matrix coordinates and determinant are integers.",
+    "nonvacuity": "The guard holds at n = 3 and at every greater natural number. The graph and matrix count are defined throughout that domain, with the fixed disproof addressing its first input.",
+    "preparer": "site-publication-9539a4a15847a0106ae17305e253679fb8c399fd",
+    "reviewer": "site-review-f5SiT5hENU2npo8g3tweQXIrGXHSvBZOBl-Hbb_orbA",
+    "source_sha256": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686",
+    "target_digest": "3fb79145e8131aaa844ad20d38196cc653f2cfc4193d2b3e5a71d4227a103511"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A192023, Comments, third paragraph, “Conjecture: for n>2, A192023(n-2) is the number of 2 X 2 matrices with all terms in {1,2,...,n} and determinant 2n.”",
+    "path": "README.md",
+    "prior_credit": "Emeric Deutsch authored the OEIS sequence entry in 2011. Clark Kimberling contributed the determinant-count conjecture on 31 March 2012.",
+    "revision": "9539a4a15847a0106ae17305e253679fb8c399fd",
+    "sha256": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686"
+  },
+  "source_digest": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686",
+  "sources": {
+    "README.md": {
+      "sha256": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Data.Int.Interval\n\n/-- The comb with a path of length m - 1 and one leaf at each path vertex for m ≥ 1. -/\nprivate def a192023Comb (m : ℕ) : SimpleGraph (Fin m ⊕ Fin m) :=\n  SimpleGraph.fromRel fun u =>\n    Sum.elim\n      (fun i => Sum.elim (fun j => i.val + 1 = j.val) (fun j => i = j))\n      (fun _ => fun _ => False) u\n\n/-- The sum of distances over unordered pairs of distinct vertices. -/\nprivate noncomputable def a192023WienerIndex {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  ∑ p ∈ (Finset.univ : Finset (Sym2 V)).filter (fun p => ¬ p.IsDiag),\n    Sym2.lift ⟨G.dist, fun u v => G.dist_comm (u := u) (v := v)⟩ p\n\n/-- The number of two-by-two integer matrices with entries from 1 through n and determinant 2n. -/\nprivate def a192023MatrixCount (n : ℕ) : ℕ :=\n  let entries := Finset.Icc (1 : ℤ) (n : ℤ)\n  ((entries ×ˢ (entries ×ˢ (entries ×ˢ entries))).filter\n    (fun q => q.1 * q.2.2.2 - q.2.1 * q.2.2.1 = 2 * (n : ℤ))).card\n\n/-- Kimberling’s determinant-count conjecture in the Comments of OEIS A192023. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n → a192023WienerIndex (a192023Comb (n - 2)) = a192023MatrixCount n\n",
+    "state": "preparing",
+    "target_digest": "3fb79145e8131aaa844ad20d38196cc653f2cfc4193d2b3e5a71d4227a103511"
+  },
+  "target_id": "proposition"
+}

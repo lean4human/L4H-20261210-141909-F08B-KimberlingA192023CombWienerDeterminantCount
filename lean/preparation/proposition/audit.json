@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 1 the spine consists of one vertex and the graph has one pendant edge. The range 2 < n starts with this comb at n = 3.",
+      "clause": "comb",
+      "conclusion": "The symmetric simple graph relation gives the spine path with one pendant leaf at each vertex. The disjoint sum has exactly 2m vertices.",
+      "definitions": "The left and right copies of Fin m index spine vertices and their leaves. Consecutive left indices are related, and left and right vertices are related at equal indices.",
+      "dependencies": "SimpleGraph.fromRel symmetrizes the given relation and excludes loops. The Fin and Sum indices distinguish spine vertices from the attached leaves.",
+      "hypotheses": "The target guard 2 < n ensures m = n - 2 is positive. This is precisely the part of the graph definition used for the OEIS sequence.",
+      "nonvacuity": "There is a comb for every allowed m because both copies of Fin m and the specified edge relation are defined directly.",
+      "quantifiers": "The manuscript defines the comb for every positive integer m. The target uses the definition at m = n - 2 for every natural n greater than two.",
+      "scope_and_credit": "This graph is the comb in the OEIS A192023 entry name. Emeric Deutsch authored that sequence entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the initial comb with two vertices, the sum includes the unique unordered pair of endpoints at graph distance one.",
+      "clause": "wiener-index",
+      "conclusion": "The natural-valued sum gives the Wiener index W(C_m) specified by the manuscript and the OEIS entry name.",
+      "definitions": "Sym2 V represents unordered pairs. The IsDiag filter removes identical endpoints, and Sym2.lift uses distance symmetry to define the summand on a pair.",
+      "dependencies": "The target uses Mathlib graph distance and its symmetry, plus the finite collection of non-diagonal elements of the symmetric square.",
+      "hypotheses": "Each comb at an allowed positive index is connected because the spine is a path and each leaf has its spine edge, so all pair distances are finite.",
+      "nonvacuity": "The eligible combs all have at least two vertices. The finite sum includes pairs of distinct vertices and is defined at every allowed index.",
+      "quantifiers": "The finite sum runs over every unordered pair of distinct vertices of the graph, with each pair appearing exactly once.",
+      "scope_and_credit": "This is the Wiener index in Deutsch’s OEIS entry name. The distance-weighted example at m = 2 illustrates the same definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n = 3, the index is one, which is the first sequence term. Values n = 0, 1, and 2 lie outside the source range.",
+      "clause": "sequence-index",
+      "conclusion": "The left side represents A192023(n-2), using the comb with 2(n-2) vertices and the defined graph distance sum.",
+      "definitions": "OEIS A192023 names the Wiener index of the comb with 2m vertices. The target expands that sequence term directly as the index of the graph at n - 2.",
+      "dependencies": "The index translation uses the comb and Wiener-index definitions in the target. The printed cubic formula is unnecessary for the expansion.",
+      "hypotheses": "OEIS gives offset 1. The guard 2 < n ensures n - 2 is at least one, where the Lean natural subtraction agrees with integer subtraction.",
+      "nonvacuity": "The guard admits every positive sequence index through the choice n = m + 2, including the first term.",
+      "quantifiers": "The sequence definition applies for every integer m at least one. The conjecture applies it at the particular index m = n - 2 for each n greater than two.",
+      "scope_and_credit": "Deutsch’s entry name and offset specify the sequence. The shift n - 2 appears explicitly in Kimberling’s Comments paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints occur in the product. At n = 3 the entry choices are precisely 1, 2, and 3 and the filter requires determinant six.",
+      "clause": "bounded-matrix-count",
+      "conclusion": "Each qualifying matrix contributes one element to the finite set. Row-major entry tuples uniquely determine the counted matrices.",
+      "definitions": "The fourfold product of Finset.Icc models ordered matrix positions and the cardinality of its filtered subset gives their count.",
+      "dependencies": "Mathlib finite integer intervals, Cartesian products, filtering, and cardinality implement this bounded count over the integers.",
+      "hypotheses": "Every entry is an integer with 1 ≤ entry ≤ n. The equality filter imposes the signed determinant value 2n in the integers.",
+      "nonvacuity": "For all allowed n the interval contains at least three integers. The count is defined even if a particular filtered subset is empty.",
+      "quantifiers": "The filter ranges over every ordered choice of four entries in the closed integer interval from one through n, for each allowed n.",
+      "scope_and_credit": "The matrix dimension, entry bounds, and prescribed determinant all come from Kimberling’s 31 March 2012 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of integer arithmetic retains zero and negative determinant values as such. The positive value 2n selects only the stated signed value.",
+      "clause": "determinant-convention",
+      "conclusion": "The filter checks ad - bc = 2n, the signed determinant equality for the matrix with rows (a,b) and (c,d).",
+      "definitions": "The nested product encodes (a,(b,(c,d))). Its filter multiplies the first and last coordinates and subtracts the product of the middle coordinates.",
+      "dependencies": "The determinant test uses integer multiplication and subtraction and is the usual two-by-two determinant expanded in coordinates.",
+      "hypotheses": "The interval endpoints and tuple entries have type Int, so subtraction and the comparison with 2 times n are integer operations.",
+      "nonvacuity": "The tuple encoding ranges over distinct row-major assignments with repeated entries allowed. It represents each matrix exactly once.",
+      "quantifiers": "For each matrix entry tuple q, its four projections supply a, b, c, and d in row-major order for the determinant test.",
+      "scope_and_credit": "The frozen assumptions spell out the usual meaning of the determinant and of the individual matrix positions in Kimberling’s comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first obligation is n = 3, and there is no upper bound. The guard agrees with the OEIS condition and keeps the comb index positive.",
+      "clause": "universal-equality",
+      "conclusion": "The frozen target asserts the universal equality asked about in the manuscript. A proof of its negation gives a disproof of the conjecture.",
+      "definitions": "The left side is the Wiener index of the comb with parameter n - 2, and the right side is the number of bounded matrices of determinant 2n.",
+      "dependencies": "The universal equality needs only the three preceding target definitions. The separately cited TrureTuring result supplies the disproof.",
+      "hypotheses": "The single outer guard is 2 < n. Matrix entry and determinant conditions are internal to the definition of the count.",
+      "nonvacuity": "There is an allowed input at n = 3 and all larger natural inputs qualify. The fixed result reports a mismatch at that first input.",
+      "quantifiers": "The original conjecture quantifies over all integers n greater than two. Those inputs correspond exactly to the Lean naturals satisfying 2 < n.",
+      "scope_and_credit": "Kimberling posed this quantified equality in the third Comments paragraph. The fixed TrureTuring theorem credits a formal refutation of that equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d194661fabe784fe25be22def49c9570001194a572d0e3ec93a1c2520ccdacaa",
+  "repository": "lean4human/L4H-20261210-141909-F08B-KimberlingA192023CombWienerDeterminantCount",
+  "reviewer_operation": "site-review-f5SiT5hENU2npo8g3tweQXIrGXHSvBZOBl-Hbb_orbA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the entire conjecture in the third Comments paragraph of the fixed OEIS A192023 HTML, the entry name and offset, and the worked distance example. The anchored clauses cover the comb, the unordered-pair Wiener sum, the shifted sequence value, the bounded integer matrix count, the row-major signed determinant, and the universal equality for n greater than two. The frozen README and Target.lean impose exactly these obligations. Clark Kimberling is the conjecture proposer and Emeric Deutsch authored the entry. The separately recorded TrureTuring result refutes this same universal proposition at its first admissible input.",
+  "source_digest": "840d2d37976dd27421565c3e65d648a025d0205765fdc5f81573c4e9b3d2d686",
+  "target_id": "proposition"
+}
